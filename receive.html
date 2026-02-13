@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flowers for You! 💐</title>
+    <link rel="stylesheet" href="receive_style.css">
+</head>
+<body>
+    <!-- Falling petals animation container -->
+    <div class="petals-container" id="petals-container"></div>
+    
+    <div class="receive-container">
+        <!-- Flower display -->
+        <div class="flower-showcase">
+            <img id="received-flower" src="flower1.png" alt="Your Flower">
+        </div>
+        
+        <!-- Message content -->
+        <div class="content-section">
+            <h1 class="recipient-title">A flower for you! 💐</h1>
+            
+            <div class="sender-info">
+                <p>From: <span id="sender-display">Someone Special</span></p>
+            </div>
+            
+            <div class="message-display">
+                <p id="message-display">You're amazing! 🌸</p>
+            </div>
+            
+            <button class="send-yours-btn" onclick="window.location.href='index.html'">
+                Send Your Own Flowers! 🌺
+            </button>
+        </div>
+    </div>
+    
+    <script src="receive_script.js"></script>
+</body>
+</html>

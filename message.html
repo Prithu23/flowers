@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Write Your Message 💌</title>
+    <link rel="stylesheet" href="message_style.css">
+</head>
+<body>
+    <div class="page-container">
+        <!-- Selected flower display (left side) -->
+        <div class="flower-display">
+            <img id="selected-flower-img" src="flower1.png" alt="Selected Flower">
+        </div>
+        
+        <!-- Message section (right side) -->
+        <div class="message-section">
+            <!-- Sender name input -->
+            <div class="sender-input">
+                <label for="sender-name">from: </label>
+                <input type="text" id="sender-name" placeholder="sender_name" maxlength="30">
+            </div>
+            
+            <!-- Message box with scalloped edges -->
+            <div class="message-card">
+                <textarea 
+                    id="message-text" 
+                    placeholder="Write your message here..."
+                    maxlength="1000"
+                ></textarea>
+                <div class="char-count">
+                    <span id="char-counter">0</span> / 1000 characters
+                </div>
+            </div>
+            
+            <!-- Copy link button -->
+            <button class="copy-btn" id="copy-btn">
+                Copy this link and send it to them
+            </button>
+            
+            <!-- Success message (hidden initially) -->
+            <div class="success-message" id="success-msg">
+                ✓ Link copied to clipboard!
+            </div>
+        </div>
+    </div>
+    
+    <script src="message_script.js"></script>
+</body>
+</html>

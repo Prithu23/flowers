@@ -1,0 +1,232 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Sage green background */
+body {
+    background-color: #b4c7b8;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Georgia', serif;
+    padding: 40px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Main container */
+.receive-container {
+    display: flex;
+    gap: 60px;
+    align-items: center;
+    max-width: 1200px;
+    width: 100%;
+    position: relative;
+    z-index: 2;
+}
+
+/* === LEFT SIDE - FLOWER === */
+.flower-showcase {
+    flex: 0 0 350px;
+}
+
+.flower-showcase img {
+    width: 350px;
+    height: auto;
+    filter: drop-shadow(0 15px 40px rgba(0, 0, 0, 0.2));
+    animation: bloomIn 1s ease-out, gentleFloat 4s ease-in-out infinite 1s;
+}
+
+/* Bloom in animation */
+@keyframes bloomIn {
+    0% {
+        transform: scale(0) rotate(-180deg);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+    }
+}
+
+/* Gentle floating animation */
+@keyframes gentleFloat {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* === RIGHT SIDE - CONTENT === */
+.content-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    animation: fadeInRight 1s ease-out 0.3s backwards;
+}
+
+@keyframes fadeInRight {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* "from: sender_name" */
+.sender-info {
+    font-family: 'Brush Script MT', 'Lucida Handwriting', cursive;
+    font-size: 2.5rem;
+    color: #3d6b6b;
+}
+
+.sender-info span {
+    font-weight: normal;
+}
+
+/* Hidden title (not in design) */
+.recipient-title {
+    display: none;
+}
+
+/* === SCALLOPED MESSAGE CARD === */
+.message-display {
+    background-color: #f4e8d8;
+    padding: 40px 50px;
+    position: relative;
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* Scalloped top edge */
+.message-display::before {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: 0;
+    right: 0;
+    height: 20px;
+    background-image: 
+        radial-gradient(circle at 10px 0px, transparent 10px, #f4e8d8 10px),
+        radial-gradient(circle at 30px 0px, transparent 10px, #f4e8d8 10px),
+        radial-gradient(circle at 50px 0px, transparent 10px, #f4e8d8 10px),
+        radial-gradient(circle at 70px 0px, transparent 10px, #f4e8d8 10px),
+        radial-gradient(circle at 90px 0px, transparent 10px, #f4e8d8 10px);
+    background-size: 20px 20px;
+    background-repeat: repeat-x;
+}
+
+/* Scalloped bottom edge */
+.message-display::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    right: 0;
+    height: 20px;
+    background-image: 
+        radial-gradient(circle at 10px 0px, transparent 10px, #f4e8d8 10px),
+        radial-gradient(circle at 30px 0px, transparent 10px, #f4e8d8 10px),
+        radial-gradient(circle at 50px 0px, transparent 10px, #f4e8d8 10px),
+        radial-gradient(circle at 70px 0px, transparent 10px, #f4e8d8 10px),
+        radial-gradient(circle at 90px 0px, transparent 10px, #f4e8d8 10px);
+    background-size: 20px 20px;
+    background-repeat: repeat-x;
+    transform: rotate(180deg);
+}
+
+/* Message text */
+.message-display p {
+    font-family: 'Georgia', serif;
+    font-size: 1.3rem;
+    color: #5a4a3a;
+    line-height: 1.9;
+    text-align: left;
+    word-wrap: break-word;
+}
+
+/* === SEND ONE BACK BUTTON === */
+.send-yours-btn {
+    background-color: #2d5f5f;
+    color: white;
+    border: none;
+    padding: 18px 50px;
+    font-size: 1.1rem;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    align-self: flex-start;
+    box-shadow: 0 4px 15px rgba(45, 95, 95, 0.3);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 600;
+}
+
+.send-yours-btn:hover {
+    background-color: #1f4444;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 25px rgba(45, 95, 95, 0.5);
+}
+
+.send-yours-btn:active {
+    transform: translateY(0);
+}
+
+/* === FALLING PETALS === */
+.petals-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.petal {
+    position: absolute;
+    font-size: 20px;
+    animation: fall linear infinite;
+    opacity: 0.7;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh) rotate(360deg);
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .receive-container {
+        flex-direction: column;
+    }
+    
+    .flower-showcase {
+        flex: none;
+    }
+    
+    .flower-showcase img {
+        width: 250px;
+    }
+    
+    .sender-info {
+        font-size: 2rem;
+    }
+    
+    .message-display p {
+        font-size: 1.1rem;
+    }
+}

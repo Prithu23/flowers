@@ -1,0 +1,216 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Same sage green background */
+body {
+    background-color: #b4c7b8;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Georgia', serif;
+    padding: 40px;
+}
+
+/* Main page container - split into two sections */
+.page-container {
+    display: flex;
+    gap: 60px;
+    align-items: center;
+    max-width: 1200px;
+    width: 100%;
+}
+
+/* === LEFT SIDE - FLOWER DISPLAY === */
+.flower-display {
+    flex: 0 0 300px;
+}
+
+.flower-display img {
+    width: 300px;
+    height: auto;
+    filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.15));
+    animation: gentleSway 3s ease-in-out infinite;
+}
+
+/* Gentle swaying animation for flower */
+@keyframes gentleSway {
+    0%, 100% {
+        transform: rotate(0deg);
+    }
+    50% {
+        transform: rotate(2deg);
+    }
+}
+
+/* === RIGHT SIDE - MESSAGE SECTION === */
+.message-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Sender name input */
+.sender-input {
+    font-family: 'Georgia', fantasy;
+    font-size: 2.5rem;
+    color: #3d6b6b;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sender-input label {
+    font-style: italic;
+}
+
+.sender-input input {
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid #3d6b6b;
+    font-family: 'Lucida Handwriting', cursive;
+    font-size: 2.5rem;
+    color: #3d6b6b;
+    padding: 5px;
+    outline: none;
+    width: 300px;
+}
+
+.sender-input input::placeholder {
+    color: #7a9d9d;
+    opacity: 0.6;
+}
+
+/* === SCALLOPED MESSAGE CARD === */
+.message-card {
+    background-color: #f4e8d8;
+    padding: 40px;
+    position: relative;
+    min-height: 350px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* Scalloped edges using radial gradients */
+.message-card::before,
+.message-card::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 20px;
+    background-image: 
+        radial-gradient(circle at 10px 0px, transparent 10px, #f4e8d8 10px),
+        radial-gradient(circle at 30px 0px, transparent 10px, #f4e8d8 10px),
+        radial-gradient(circle at 50px 0px, transparent 10px, #f4e8d8 10px),
+        radial-gradient(circle at 70px 0px, transparent 10px, #f4e8d8 10px),
+        radial-gradient(circle at 90px 0px, transparent 10px, #f4e8d8 10px);
+    background-size: 20px 20px;
+    background-repeat: repeat-x;
+    background-color: transparent;
+}
+
+.message-card::before {
+    top: -10px;
+}
+
+.message-card::after {
+    bottom: -10px;
+    transform: rotate(180deg);
+}
+
+/* Textarea for message */
+.message-card textarea {
+    width: 100%;
+    min-height: 250px;
+    background: transparent;
+    border: none;
+    font-family: 'Georgia', serif;
+    font-size: 1.2rem;
+    color: #5a4a3a;
+    resize: none;
+    outline: none;
+    line-height: 1.8;
+}
+
+.message-card textarea::placeholder {
+    color: #a89080;
+    font-style: italic;
+}
+
+/* Character counter */
+.char-count {
+    text-align: right;
+    font-size: 0.9rem;
+    color: #8a7a6a;
+    margin-top: 10px;
+}
+
+/* === COPY LINK BUTTON === */
+.copy-btn {
+    background-color: #2d5f5f;
+    color: white;
+    border: none;
+    padding: 18px 50px;
+    font-size: 1.1rem;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    align-self: center;
+    box-shadow: 0 4px 15px rgba(45, 95, 95, 0.3);
+    font-family: 'Georgia', serif;
+}
+
+.copy-btn:hover {
+    background-color: #1f4444;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 25px rgba(45, 95, 95, 0.5);
+}
+
+.copy-btn:active {
+    transform: translateY(0);
+}
+
+/* Success message (hidden by default) */
+.success-message {
+    text-align: center;
+    color: #2d5f5f;
+    font-size: 1.1rem;
+    font-weight: bold;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.success-message.show {
+    opacity: 1;
+}
+
+/* Responsive design for smaller screens */
+@media (max-width: 768px) {
+    .page-container {
+        flex-direction: column;
+    }
+    
+    .flower-display {
+        flex: none;
+    }
+    
+    .flower-display img {
+        width: 200px;
+    }
+    
+    .sender-input {
+        font-size: 2rem;
+    }
+    
+    .sender-input input {
+        font-size: 2rem;
+        width: 200px;
+    }
+}
